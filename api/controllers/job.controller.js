@@ -129,13 +129,13 @@ export const getJobsForTasker = async (req, res, next) => {
     }
 };
 
-// НЕ використовується
 export const getJobForTasker = async (req, res, next) => {
     try {
         const jobId = req.params.id;
         const userId = req.userId;
 
-        const job = await Job.findById(jobId);
+        const job = await Job.findById(jobId)
+            .populate("clientId", "username img cardVerified");
         if (!job) return next(createError(404, "Job not found"));
 
         const application = await Application.findOne({

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './AllUsers.scss';
 import { useTranslation } from 'react-i18next';
 
@@ -25,13 +26,19 @@ function AllUsers({ users, handleBlockUser }) {
               {users.map((user) => (
                 <tr key={user._id}>
                   <td>
-                    <img
-                      src={user.img || "/img/noavatar.jpg"}
-                      alt={user.username}
-                      className="all-users__avatar"
-                    />
+                    <Link to={`/user/${user._id}`} className="user-profile-link">
+                      <img
+                        src={user.img || "/img/noavatar.jpg"}
+                        alt={user.username}
+                        className="all-users__avatar"
+                      />
+                    </Link>
                   </td>
-                  <td>{user.username}</td>
+                  <td>
+                    <Link to={`/user/${user._id}`} className="user-profile-name">
+                      {user.username}
+                    </Link>
+                  </td>
                   <td>{user.phone || '—'}</td>
                   <td>{user.email}</td>
                   <td>

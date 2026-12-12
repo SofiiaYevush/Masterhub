@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import './AllGigs.scss';
 import { useTranslation } from 'react-i18next';
 
@@ -51,7 +52,7 @@ function AllGigs({ gigs, handleDeleteGig }) {
                                     <p className="service-text">{gig.location ? gig.location : "—"}</p>
                                     <p className="service-text">{gig.deliveryTime} {t('admin.service-days')}</p>
                                     <p className="service-text">{gig.totalStars}</p>
-                                    <div className="avatar-username">
+                                    <Link to={`/user/${gig.userId}`} className="avatar-username user-profile-link">
                                         {gig.userImg ? (
                                             <img
                                             src={gig.userImg}
@@ -62,7 +63,7 @@ function AllGigs({ gigs, handleDeleteGig }) {
                                             <img className="avatar" src="/img/noavatar.jpg" />
                                         )}
                                         {gig.username}
-                                    </div>
+                                    </Link>
                                 </div>
                             </div>
                             <div className="center-right">
@@ -75,7 +76,19 @@ function AllGigs({ gigs, handleDeleteGig }) {
                                         <ul className="avatar-username-list">
                                             {gig.clients.map((client, index) => (
                                             <li className="avatar-username" key={index}>
-                                                {client.img ? (
+                                                {client._id ? (
+                                                    <Link to={`/user/${client._id}`} className="user-profile-link">
+                                                        {client.img ? (
+                                                            <img
+                                                                src={client.img}
+                                                                alt={client.username}
+                                                                className="avatar"
+                                                            />
+                                                        ) : (
+                                                            <img className="avatar" src="/img/noavatar.jpg" />
+                                                        )}
+                                                    </Link>
+                                                ) : client.img ? (
                                                     <img
                                                         src={client.img}
                                                         alt={client.username}
@@ -85,7 +98,15 @@ function AllGigs({ gigs, handleDeleteGig }) {
                                                     <img className="avatar" src="/img/noavatar.jpg" />
                                                 )}
                                                 <div className="client-username-status">
-                                                    <p className="client-username">{client.username}</p>
+                                                    <p className="client-username">
+                                                        {client._id ? (
+                                                            <Link to={`/user/${client._id}`} className="user-profile-name">
+                                                                {client.username}
+                                                            </Link>
+                                                        ) : (
+                                                            client.username
+                                                        )}
+                                                    </p>
                                                     <p className="client-status">
                                                         {client.status === "Completed"
                                                             ? t("admin.service-completed")

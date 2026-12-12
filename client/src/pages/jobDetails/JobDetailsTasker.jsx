@@ -1,9 +1,10 @@
 import React, { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import newRequest from "../../utils/newRequest";
 import { useTranslation } from 'react-i18next';
 import { categories } from "../../data";
+import UserAvatar from "../../components/user-avatar/UserAvatar";
 import "./JobDetailsTasker.scss";
 
 const JobDetailsTasker = () => {
@@ -44,12 +45,23 @@ const JobDetailsTasker = () => {
                     <div className="title-row">
                         <h1>{job.title}</h1>
                         <span className={`status ${job.status}`}>
-                            {job.status}
+                            {t(`job.jobDetailsTasker.statuses.${job.status}`)}
                         </span>
                     </div>
                     <div className="desc">
                         {job.desc}
                     </div>
+                    <Link to={`/user/${job.clientId?._id}`} className="client-field">
+                        <UserAvatar
+                            img={job.clientId?.img}
+                            cardVerified={job.clientId?.cardVerified}
+                            size={42}
+                        />
+                        <div>
+                            <span className="label">{t("job.jobDetailsTasker.client")}</span>
+                            <span className="value">{job.clientId?.username}</span>
+                        </div>
+                    </Link>
                     <div className="info-grid">
                         <div className="info">
                             <span className="label">{t("job.jobDetailsTasker.category")}</span>

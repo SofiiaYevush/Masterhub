@@ -4,6 +4,17 @@
     width: 1100px;
     margin-bottom: 60px;
 
+    .user-profile-link,
+    .user-profile-name {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+
+      &:hover {
+        opacity: 0.85;
+      }
+    }
+
     .services-container {
         margin: 20px 0;
         display: flex;

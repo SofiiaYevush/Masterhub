@@ -1,4 +1,17 @@
 .all-users {
+    .user-profile-link,
+    .user-profile-name {
+      display: inline-flex;
+      align-items: center;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+
+      &:hover {
+        opacity: 0.85;
+      }
+    }
+
     &__table {
       width: 100%;
       border-collapse: separate;

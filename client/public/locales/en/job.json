@@ -112,6 +112,7 @@
             "coverLetterPlaceholder": "Write your cover letter...",
             "proposedPricePlaceholder": "Your proposed price",
             "applyButton": "Apply now",
+            "client": "Client",
             "category": "Category",
             "budget": "Budget",
             "budgetNegotiable": "Negotiable",
