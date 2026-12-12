@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 720" role="img"
+     aria-label="Entity relationship diagram: User is the central entity referenced by Gig, Job, Application, Order and Review, playing different roles (seller, client, tasker, reviewer) in each relationship; Job also relates to Application, and Gig also relates to Order and Review.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6676" />
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #1a222e; }
+      .mono { font-family: "Consolas", "SFMono-Regular", Menlo, monospace; }
+      .title { font-weight: 700; }
+      .heading { font-weight: 700; font-size: 18px; }
+      .subheading { fill: #5b6676; font-size: 12.5px; }
+      .sub { fill: #5b6676; }
+      .fk { fill: #2f6b4f; font-weight: 600; }
+      .pk { fill: #1a222e; font-weight: 600; }
+      .edge-label { fill: #5b6676; font-size: 11px; }
+      .edge-label-strong { fill: #1a222e; font-size: 11px; font-weight: 600; }
+      line, polyline { stroke: #5b6676; stroke-width: 1.4; fill: none; }
+      .rule { stroke: #d7dde6; stroke-width: 1; }
+      .box { fill: #ffffff; stroke: #8d98a8; stroke-width: 1.4; }
+      .hub-box { stroke: #b8541f; stroke-width: 1.8; }
+      .label-bg { fill: #ffffff; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1040" height="720" fill="#f3f5f8" />
+
+  <text x="40" y="36" class="heading">MasterHub &#8212; Entity Relationship Diagram</text>
+  <text x="40" y="56" class="subheading">User is referenced by every other entity, in a different role each time</text>
+
+  <!-- User (hub) -->
+  <rect class="box hub-box" x="410" y="255" width="220" height="110" rx="10" />
+  <text x="520" y="280" text-anchor="middle" class="title" font-size="14.5">User</text>
+  <line class="rule" x1="430" y1="290" x2="610" y2="290" />
+  <text x="520" y="309" text-anchor="middle" class="mono" font-size="10.5"><tspan class="pk">PK</tspan>  _id</text>
+  <text x="520" y="325" text-anchor="middle" class="mono sub" font-size="10.5">username, email</text>
+  <text x="520" y="341" text-anchor="middle" class="mono sub" font-size="10.5">isSeller &#183; isAdmin &#183; isClient</text>
+
+  <!-- Gig -->
+  <rect class="box" x="160" y="115" width="200" height="90" rx="10" />
+  <text x="260" y="138" text-anchor="middle" class="title" font-size="14">Gig</text>
+  <line class="rule" x1="178" y1="147" x2="342" y2="147" />
+  <text x="260" y="165" text-anchor="middle" class="mono" font-size="10.5"><tspan class="pk">PK</tspan>  _id</text>
+  <text x="260" y="180" text-anchor="middle" class="mono" font-size="10.5"><tspan class="fk">FK</tspan>  userId &#8594; User</text>
+  <text x="260" y="196" text-anchor="middle" class="mono sub" font-size="10.5">title, price</text>
+
+  <!-- Job -->
+  <rect class="box" x="680" y="115" width="200" height="90" rx="10" />
+  <text x="780" y="138" text-anchor="middle" class="title" font-size="14">Job</text>
+  <line class="rule" x1="698" y1="147" x2="862" y2="147" />
+  <text x="780" y="165" text-anchor="middle" class="mono" font-size="10.5"><tspan class="pk">PK</tspan>  _id</text>
+  <text x="780" y="180" text-anchor="middle" class="mono" font-size="10.5"><tspan class="fk">FK</tspan>  clientId &#8594; User</text>
+  <text x="780" y="196" text-anchor="middle" class="mono sub" font-size="10.5">title, status</text>
+
+  <!-- Application -->
+  <rect class="box" x="680" y="415" width="200" height="90" rx="10" />
+  <text x="780" y="438" text-anchor="middle" class="title" font-size="14">Application</text>
+  <line class="rule" x1="698" y1="447" x2="862" y2="447" />
+  <text x="780" y="465" text-anchor="middle" class="mono" font-size="10.5"><tspan class="pk">PK</tspan>  _id</text>
+  <text x="780" y="480" text-anchor="middle" class="mono" font-size="10.5"><tspan class="fk">FK</tspan>  jobId &#8594; Job</text>
+  <text x="780" y="496" text-anchor="middle" class="mono" font-size="10.5"><tspan class="fk">FK</tspan>  taskerId &#8594; User</text>
+
+  <!-- Order -->
+  <rect class="box" x="420" y="565" width="200" height="90" rx="10" />
+  <text x="520" y="588" text-anchor="middle" class="title" font-size="14">Order</text>
+  <line class="rule" x1="438" y1="597" x2="602" y2="597" />
+  <text x="520" y="615" text-anchor="middle" class="mono" font-size="10.5"><tspan class="pk">PK</tspan>  _id</text>
+  <text x="520" y="630" text-anchor="middle" class="mono" font-size="10.5"><tspan class="fk">FK</tspan>  gigId &#8594; Gig</text>
+  <text x="520" y="646" text-anchor="middle" class="mono" font-size="10.5"><tspan class="fk">FK</tspan>  clientId, taskerId &#8594; User</text>
+
+  <!-- Review -->
+  <rect class="box" x="160" y="415" width="200" height="90" rx="10" />
+  <text x="260" y="438" text-anchor="middle" class="title" font-size="14">Review</text>
+  <line class="rule" x1="178" y1="447" x2="342" y2="447" />
+  <text x="260" y="465" text-anchor="middle" class="mono" font-size="10.5"><tspan class="pk">PK</tspan>  _id</text>
+  <text x="260" y="480" text-anchor="middle" class="mono" font-size="10.5"><tspan class="fk">FK</tspan>  gigId &#8594; Gig</text>
+  <text x="260" y="496" text-anchor="middle" class="mono" font-size="10.5"><tspan class="fk">FK</tspan>  userId &#8594; User</text>
+
+  <!-- E1 User -> Gig -->
+  <line x1="410" y1="255" x2="360" y2="205" marker-end="url(#arrow)" />
+  <rect class="label-bg" x="340" y="213" width="108" height="28" rx="3" />
+  <text x="394" y="225" text-anchor="middle" class="edge-label-strong">posts (seller)</text>
+  <text x="394" y="238" text-anchor="middle" class="edge-label">1 &#8594; N</text>
+
+  <!-- E2 User -> Job -->
+  <line x1="630" y1="255" x2="680" y2="205" marker-end="url(#arrow)" />
+  <rect class="label-bg" x="592" y="213" width="104" height="28" rx="3" />
+  <text x="644" y="225" text-anchor="middle" class="edge-label-strong">posts (client)</text>
+  <text x="644" y="238" text-anchor="middle" class="edge-label">1 &#8594; N</text>
+
+  <!-- E3 User -> Application -->
+  <line x1="630" y1="365" x2="680" y2="415" marker-end="url(#arrow)" />
+  <rect class="label-bg" x="596" y="378" width="118" height="28" rx="3" />
+  <text x="655" y="390" text-anchor="middle" class="edge-label-strong">applies (tasker)</text>
+  <text x="655" y="403" text-anchor="middle" class="edge-label">1 &#8594; N</text>
+
+  <!-- E4 Job -> Application -->
+  <line x1="780" y1="205" x2="780" y2="415" marker-end="url(#arrow)" />
+  <text x="790" y="306" class="edge-label-strong">receives</text>
+  <text x="790" y="319" class="edge-label">1 &#8594; N</text>
+
+  <!-- E5 User -> Order (orders / client) -->
+  <line x1="500" y1="365" x2="500" y2="565" marker-end="url(#arrow)" />
+  <rect class="label-bg" x="432" y="402" width="134" height="28" rx="3" />
+  <text x="499" y="414" text-anchor="middle" class="edge-label-strong">orders (client)</text>
+  <text x="499" y="427" text-anchor="middle" class="edge-label">1 &#8594; N</text>
+
+  <!-- E6 User -> Order (fulfills / tasker) -->
+  <line x1="540" y1="365" x2="540" y2="565" marker-end="url(#arrow)" />
+  <rect class="label-bg" x="474" y="495" width="140" height="28" rx="3" />
+  <text x="544" y="507" text-anchor="middle" class="edge-label-strong">fulfills (tasker)</text>
+  <text x="544" y="520" text-anchor="middle" class="edge-label">1 &#8594; N</text>
+
+  <!-- E7 Gig -> Order -->
+  <polyline points="160,205 110,205 110,610 420,610" marker-end="url(#arrow)" />
+  <text x="16" y="404" class="edge-label-strong">sold as</text>
+  <text x="16" y="417" class="edge-label">1 &#8594; N</text>
+
+  <!-- E8 User -> Review -->
+  <line x1="410" y1="365" x2="360" y2="415" marker-end="url(#arrow)" />
+  <rect class="label-bg" x="330" y="378" width="84" height="28" rx="3" />
+  <text x="372" y="390" text-anchor="middle" class="edge-label-strong">writes</text>
+  <text x="372" y="403" text-anchor="middle" class="edge-label">1 &#8594; N</text>
+
+  <!-- E9 Gig -> Review -->
+  <line x1="260" y1="205" x2="260" y2="415" marker-end="url(#arrow)" />
+  <rect class="label-bg" x="156" y="298" width="100" height="28" rx="3" />
+  <text x="206" y="310" text-anchor="middle" class="edge-label-strong">reviewed in</text>
+  <text x="206" y="323" text-anchor="middle" class="edge-label">1 &#8594; N</text>
+
+  <text x="40" y="700" class="sub" font-size="11">PK = primary key &#183; FK = foreign key &#183; arrow points from the &#8220;one&#8221; side to the &#8220;many&#8221; side</text>
+</svg>
