@@ -17,8 +17,8 @@
 
     .cards {
       display: flex;
-      justify-content: space-between;
       flex-wrap: wrap;
+      gap: 0 24px;
     }
 
     .services-description {

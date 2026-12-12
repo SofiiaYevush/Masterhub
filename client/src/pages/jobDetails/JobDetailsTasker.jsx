@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useParams } from "react-router-dom";
 import newRequest from "../../utils/newRequest";
 import { useTranslation } from 'react-i18next';
+import { categories } from "../../data";
 import "./JobDetailsTasker.scss";
 
 const JobDetailsTasker = () => {
@@ -11,6 +12,7 @@ const JobDetailsTasker = () => {
     const [coverLetter, setCoverLetter] = useState("");
     const [proposedPrice, setProposedPrice] = useState("");
     const { t } = useTranslation("job");
+    const categoriesList = categories();
 
     // деталі job
     const { data: job, isLoading, error } = useQuery({
@@ -51,7 +53,10 @@ const JobDetailsTasker = () => {
                     <div className="info-grid">
                         <div className="info">
                             <span className="label">{t("job.jobDetailsTasker.category")}</span>
-                            <span className="value">{job.category}</span>
+                            <span className="value">
+                                {categoriesList.find(cat => cat.key === job.category)?.title
+                                    || job.category}
+                            </span>
                         </div>
 
                         <div className="info">

@@ -13,9 +13,8 @@ function Search() {
 
   const handleSubmit = () => {
     if (currentUser.isSeller) {
-      navigate(`/jobs?cat=${input}`);
-    }
-    if (!currentUser.isSeller) {
+      navigate(`/jobs?search=${input}`);
+    } else {
       navigate(`/gigs?search=${input}`);
     }
   };
@@ -29,6 +28,9 @@ function Search() {
               type="text"
               placeholder={t('search.placeholder')}
               onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleSubmit();
+              }}
             />
           </div>
           <button className="searchButton" onClick={handleSubmit}>{t('search.searchButton')}</button>
